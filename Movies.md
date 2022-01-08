@@ -26,7 +26,7 @@ Fetch the whole movie list.
 | --------- | ---- | -------- | ----- |
 |           |      |          |       |
 
-### Success Response
+### Success Response (HTTP 200)
 ```json
 {
   "results": [
@@ -73,23 +73,23 @@ Fetch all movies with the [status](#status) specified.
 | --------- | ---- | -------- | ----- |
 |           |      |          |       |
 
-### Success Response
+### Success Response (HTTP 200)
 ```json
 {
   "results": [
     {
-      "movie_id": "5415f71f-e7c0-4f00-bdc3-fc415fb11f10",
-      "isbn": "1234567891011",
+      "movie_id": "78691097-d049-15e0-aff2-7d294b7c1914",
       "title": "The Movie",
-      "author": "Movie Author",
-      "publisher": "Publisher",
-      "pages": 350,
-      "year": 1967,
-      "status": "<status>",
-      "score": 10,
-      "start_date": "2021-08-05T21:00:00.000Z",
-      "end_date": "2021-08-23T21:00:00.000Z",
-      "created_on": "2021-08-27T06:44:56.000Z"
+      "studio": "Studio",
+      "director": "Director",
+      "writer": "Writer",
+      "duration": 120,
+      "year": 1995,
+      "status": "completed",
+      "score": 9,
+      "start_date": "2021-08-17T19:00:00.000Z",
+      "end_date": "2021-08-17T19:00:00.000Z",
+      "created_on": "2021-08-17T22:51:36.000Z"
     },
     [...]
   ]
@@ -107,6 +107,43 @@ Notice that this isn't the only possible error.
       "message": "Couldn't find movies"
     }
   ]
+}
+```
+
+# Search
+### `GET /api/list/movies/search?query=<query>`
+
+Searches movies with query.
+
+### Request Body
+| Parameter | Type | Required | Other |
+| --------- | ---- | -------- | ----- |
+|           |      |          |       |
+
+### Success Response (HTTP 200)
+```json
+{
+  "results": [
+    {
+      "movie_id": "78691097-d049-15e0-aff2-7d294b7c1914",
+      "title": "The Movie",
+      "studio": "Studio",
+      "director": "Director",
+      "writer": "Writer",
+      "score": 9
+    },
+    [...]
+  ]
+}
+```
+
+### Error Response
+
+There aren't errors. If no movies are found the return value is an empty array.
+
+```json
+{
+  "results": []
 }
 ```
 
@@ -129,7 +166,7 @@ Creates a new movie.
 | end_date   | date   | `false`  | [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date |
 | score      | number | `true`   | Between 0-10                                            |
 
-### Success Response
+### Success Response (HTTP 200)
 ```json
 {
   "results": [
@@ -174,7 +211,7 @@ Updates movie.
 | end_date   | date   | `false`  | [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date |
 | score      | number | `true`   | Between 0-10                                            |
 
-### Success Response
+### Success Response (HTTP 200)
 ```json
 {
   "results": [
@@ -210,7 +247,7 @@ Deletes a movie with an ID.
 | --------- | ---- | -------- | ----- |
 |           |      |          |       |
 
-### Success Response
+### Success Response (HTTP 200)
 ```json
 {
   "results": [
