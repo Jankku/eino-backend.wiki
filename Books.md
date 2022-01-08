@@ -26,7 +26,7 @@ Fetch the whole book list.
 | --------- | ---- | -------- | ----- |
 |           |      |          |       |
 
-### Success Response
+### Success Response (HTTP 200)
 ```json
 {
   "results": [
@@ -73,7 +73,7 @@ Fetch all books with the [status](#status) specified.
 | --------- | ---- | -------- | ----- |
 |           |      |          |       |
 
-### Success Response
+### Success Response (HTTP 200)
 ```json
 {
   "results": [
@@ -110,6 +110,42 @@ Notice that this isn't the only possible error.
 }
 ```
 
+# Search
+### `GET /api/list/books/search?query=<query>`
+
+Searches books with query.
+
+### Request Body
+| Parameter | Type | Required | Other |
+| --------- | ---- | -------- | ----- |
+|           |      |          |       |
+
+### Success Response (HTTP 200)
+```json
+{
+  "results": [
+    {
+      "book_id": "5415f71f-e7c0-4f00-bdc3-fc415fb11f10",
+      "title": "The Book",
+      "author": "Book Author",
+      "publisher": "Publisher",
+      "score": 10
+    },
+    [...]
+  ]
+}
+```
+
+### Error Response
+
+There aren't errors. If no books are found the return value is an empty array.
+
+```json
+{
+  "results": []
+}
+```
+
 # Create book
 ### `POST /api/list/books/add`
 
@@ -129,7 +165,7 @@ Creates a new book.
 | end_date   | date   | `false`  | [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date |
 | score      | number | `true`   | Between 0-10                                            |
 
-### Success Response
+### Success Response (HTTP 200)
 ```json
 {
   "results": [
@@ -174,7 +210,7 @@ Updates book.
 | end_date   | date   | `false`  | [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date |
 | score      | number | `true`   | Between 0-10                                            |
 
-### Success Response
+### Success Response (HTTP 200)
 ```json
 {
   "results": [
@@ -186,7 +222,7 @@ Updates book.
 }
 ```
 
-### Error Response
+### Error Response (HTTP 403|422|500)
 Notice that this isn't the only possible error.
 
 ```json
@@ -210,7 +246,7 @@ Deletes a book.
 | --------- | ---- | -------- | ----- |
 |           |      |          |       |
 
-### Success Response
+### Success Response (HTTP 200)
 ```json
 {
   "results": [
