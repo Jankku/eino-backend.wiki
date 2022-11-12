@@ -2,23 +2,26 @@
 
 All endpoints below need Authorization header. Token is a valid JWT.
 
-### Example
+## Example
 
 ```json
 Authorization: Bearer <token>
 ```
 
 # Get profile
+
 ### `GET /api/profile`
 
 Fetch your own profile.
 
 ### Request Body
+
 | Parameter | Type | Required | Other |
 | --------- | ---- | -------- | ----- |
 |           |      |          |       |
 
 ### Success Response (HTTP 200)
+
 ```json
 {
   "user_id": "62d11ae1-2a51-40c8-b2a7-f253a526eb24",
@@ -42,7 +45,7 @@ Fetch your own profile.
           "score": 2,
           "count": "0"
         },
-        [...]
+        {...}
       ]
     },
     "movie": {
@@ -62,7 +65,7 @@ Fetch your own profile.
           "score": 2,
           "count": "0"
         },
-        [...]
+        {...}
       ]
     }
   }
@@ -70,6 +73,7 @@ Fetch your own profile.
 ```
 
 ### Error Response
+
 Notice that this isn't the only possible error.
 
 ```json
@@ -78,6 +82,46 @@ Notice that this isn't the only possible error.
     {
       "name": "profile_error",
       "message": "Error fetching user data"
+    }
+  ]
+}
+```
+
+# Delete account
+
+### `GET /api/profile/deleteaccount`
+
+Removes the user account and all user generated content.
+
+### Request Body
+
+| Parameter | Type   | Required | Other           |
+| --------- | ------ | -------- | --------------- |
+| password  | string | `true`   | User's password |
+
+### Success Response (HTTP 200)
+
+```json
+{
+  "results": [
+    {
+      "name": "account_deleted",
+      "message": "Account successfully deleted"
+    }
+  ]
+}
+```
+
+### Error Response
+
+Notice that this isn't the only possible error.
+
+```json
+{
+  "errors": [
+    {
+      "name": "profile_error",
+      "message": "Incorrect password"
     }
   ]
 }
