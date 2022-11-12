@@ -1,8 +1,8 @@
 # Authorization
 
-All the methods below need Authorization header. Token is a valid JWT.
+All endpoints below need Authorization header. Token is a valid JWT.
 
-### Example
+## Example
 
 ```json
 Authorization: Bearer <token>
@@ -44,7 +44,7 @@ Fetch the whole book list.
       "end_date": "2021-08-23T21:00:00.000Z",
       "created_on": "2021-08-27T06:44:56.000Z"
     },
-    [...]
+    {...}
   ]
 }
 ```
@@ -91,7 +91,7 @@ Fetch all books with the [status](#status) specified.
       "end_date": "2021-08-23T21:00:00.000Z",
       "created_on": "2021-08-27T06:44:56.000Z"
     },
-    [...]
+    {...}
   ]
 }
 ```
@@ -131,7 +131,7 @@ Searches books with query.
       "publisher": "Publisher",
       "score": 10
     },
-    [...]
+    {...}
   ]
 }
 ```
@@ -215,8 +215,18 @@ Updates book.
 {
   "results": [
     {
-      "name": "book_updated",
-      "message": "Book successfully updated"
+      "book_id": "5415f71f-e7c0-4f00-bdc3-fc415fb11f10",
+      "isbn": "1234567891011",
+      "title": "The Book",
+      "author": "Book Author",
+      "publisher": "Publisher",
+      "pages": 350,
+      "year": 1967,
+      "status": "<status>",
+      "score": 10,
+      "start_date": "2021-08-05T21:00:00.000Z",
+      "end_date": "2021-08-23T21:00:00.000Z",
+      "created_on": "2021-08-27T06:44:56.000Z"
     }
   ]
 }
