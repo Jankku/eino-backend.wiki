@@ -1,8 +1,8 @@
 # Authorization
 
-All the methods below need Authorization header. Token is a valid JWT.
+All endpoints below need Authorization header. Token is a valid JWT.
 
-### Example
+## Example
 
 ```json
 Authorization: Bearer <token>
@@ -44,7 +44,7 @@ Fetch the whole movie list.
       "end_date": "2021-08-17T19:00:00.000Z",
       "created_on": "2021-08-17T22:51:36.000Z"
     },
-    [...]
+    {...}
   ]
 }
 ```
@@ -91,7 +91,7 @@ Fetch all movies with the [status](#status) specified.
       "end_date": "2021-08-17T19:00:00.000Z",
       "created_on": "2021-08-17T22:51:36.000Z"
     },
-    [...]
+    {...}
   ]
 }
 ```
@@ -132,7 +132,7 @@ Searches movies with query.
       "writer": "Writer",
       "score": 9
     },
-    [...]
+    {...}
   ]
 }
 ```
@@ -216,8 +216,18 @@ Updates movie.
 {
   "results": [
     {
-      "name": "movie_updated",
-      "message": "Movie successfully updated"
+      "movie_id": "78691097-d049-15e0-aff2-7d294b7c1914",
+      "title": "The Movie",
+      "studio": "Studio",
+      "director": "Director",
+      "writer": "Writer",
+      "duration": 120,
+      "year": 1995,
+      "status": "completed",
+      "score": 9,
+      "start_date": "2021-08-17T19:00:00.000Z",
+      "end_date": "2021-08-17T19:00:00.000Z",
+      "created_on": "2021-08-17T22:51:36.000Z"
     }
   ]
 }
