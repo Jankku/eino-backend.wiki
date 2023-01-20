@@ -126,3 +126,42 @@ Notice that this isn't the only possible error.
   ]
 }
 ```
+
+# Generate share
+
+### `GET /api/profile/share`
+
+Generates a share ID for your profile.
+
+### Request Body
+
+| Parameter | Type | Required | Other |
+| --------- | ---- | -------- | ----- |
+|           |      |          |       |
+
+### Success Response (HTTP 200)
+
+```json
+{
+  "results": [
+    {
+      "share_id": "3486eb4e"
+    }
+  ]
+}
+```
+
+### Error Response
+
+Notice that this isn't the only possible error.
+
+```json
+{
+  "errors": [
+    {
+      "name": "profile_error",
+      "message": "Couldn't share profile"
+    }
+  ]
+}
+```
