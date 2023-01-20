@@ -29,41 +29,41 @@ Fetch your own profile.
   "registration_date": "2022-03-02T12:10:07.000Z",
   "stats": {
     "book": {
-      "count": "10",
-      "pages_read": "0",
-      "score_average": "0.6",
+      "count": 10,
+      "pages_read": 0,
+      "score_average": 0.6,
       "score_distribution": [
         {
           "score": 0,
-          "count": "9"
+          "count": 9
         },
         {
           "score": 1,
-          "count": "0"
+          "count": 0
         },
         {
           "score": 2,
-          "count": "0"
+          "count": 0
         },
         {...}
       ]
     },
     "movie": {
-      "count": "3",
-      "watch_time": "0",
-      "score_average": "1.3",
+      "count": 3,
+      "watch_time": 0,
+      "score_average": 1.3,
       "score_distribution": [
         {
           "score": 0,
-          "count": "2"
+          "count": 2
         },
         {
           "score": 1,
-          "count": "0"
+          "count": 0
         },
         {
           "score": 2,
-          "count": "0"
+          "count": 0
         },
         {...}
       ]
